@@ -1,6 +1,6 @@
 ---
 name: animated-explainer-short
-description: Build a 45-60s vertical 3D animated explainer video (script, voices, music, captions, MP4) with free tools: HyperFrames, Three.js, Kokoro. Use for 'make an explainer short about X'.
+description: "Build a 45-60s vertical 3D animated explainer video (script, voices, music, captions, MP4) with free tools (HyperFrames, Three.js, Kokoro). Use for 'make an explainer short about X'."
 ---
 
 # Animated explainer short
