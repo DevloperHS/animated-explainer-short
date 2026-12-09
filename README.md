@@ -61,11 +61,12 @@ flowchart LR
 
 One file, `topics/<slug>/topic.json`, describes a whole film. Audio comes first; cuts, cards and sound effects are anchored to the spoken timings (`"L10.5"` = word 5 of line 10), then HyperFrames renders the Three.js scene to video.
 
-Two topics ship with the repo:
+Three topics ship with the repo:
 
 | Topic | Profile | Use it for |
 |:---|:---|:---|
 | [`topics/dns`](topics/dns/topic.json) | `generic` | **The template.** Copy it for a new film. |
+| [`topics/docker-memory`](topics/docker-memory/topic.json) | `generic` | A second example: why Docker fills up your memory. |
 | [`topics/agent-loops`](topics/agent-loops/topic.json) | `agent-loops` | The original sample, with hand-fitted props (coins, tickets, gate). |
 
 > [!NOTE]
@@ -128,7 +129,7 @@ New topics use the `generic` profile: nine built-in camera angles, eight card ty
 
 ```text
 skill/      # the Claude skill (SKILL.md)
-topics/     # one topic.json per film (dns = template, agent-loops = sample) + SCHEMA.md
+topics/     # one topic.json per film (dns = template, docker-memory = example, agent-loops = sample) + SCHEMA.md
 pipeline/   # Python: tts, emote, align, lipsync, build_data, music, sfx, mix
 video/      # HyperFrames project + Three.js scene
 PLAN.md     # original plan for the agent-loops sample film

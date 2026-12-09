@@ -1,0 +1,823 @@
+{
+ "description": "Why using Docker fills up your memory. Generic profile.",
+ "profile": "generic",
+ "title": [
+  "Why Docker",
+  "Eats Your Memory"
+ ],
+ "duration": [
+  52,
+  60
+ ],
+ "pronunciations": {
+  "docker": "D AA K ER",
+  "gigabytes": "G IH G AH B AY T S",
+  "megabytes": "M EH G AH B AY T S"
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "who": "noor",
+   "text": "Why is my laptop out of memory? I only started one docker container.",
+   "emph": [
+    3,
+    6,
+    12
+   ],
+   "mood": "question"
+  },
+  {
+   "id": "L02",
+   "who": "pip",
+   "text": "Hi! I am the container. I am using a little bit of memory.",
+   "emph": [
+    4,
+    9
+   ],
+   "mood": "chirpy"
+  },
+  {
+   "id": "L03",
+   "who": "noor",
+   "text": "A little? That is six gigabytes.",
+   "emph": [
+    1,
+    4,
+    5
+   ],
+   "mood": "deadpan"
+  },
+  {
+   "id": "L04",
+   "who": "noor",
+   "text": "Here is the catch. A container has no memory limit by default.",
+   "emph": [
+    3,
+    7,
+    8,
+    9
+   ],
+   "mood": "warm"
+  },
+  {
+   "id": "L05",
+   "who": "noor",
+   "text": "It can keep taking memory until the whole machine runs out.",
+   "emph": [
+    3,
+    7,
+    10
+   ],
+   "mood": "warm"
+  },
+  {
+   "id": "L06",
+   "who": "pip",
+   "text": "But I might need it later!",
+   "emph": [
+    3,
+    5
+   ],
+   "mood": "confused"
+  },
+  {
+   "id": "L07",
+   "who": "noor",
+   "text": "On Windows and Mac it gets worse. Docker runs inside a hidden virtual machine.",
+   "emph": [
+    1,
+    3,
+    6,
+    11,
+    13
+   ],
+   "mood": "warm"
+  },
+  {
+   "id": "L08",
+   "who": "noor",
+   "text": "That machine grabs memory, and often keeps it, even when your containers stop.",
+   "emph": [
+    2,
+    6,
+    11,
+    12
+   ],
+   "mood": "ominous"
+  },
+  {
+   "id": "L09",
+   "who": "pip",
+   "text": "Ooh. So I am not even the only one?",
+   "emph": [
+    0,
+    7
+   ],
+   "mood": "confused"
+  },
+  {
+   "id": "L10",
+   "who": "noor",
+   "text": "Fix one: find the hog. Run docker stats and read the memory column.",
+   "emph": [
+    1,
+    4,
+    7,
+    11
+   ],
+   "mood": "decisive",
+   "pauseBefore": 0.15
+  },
+  {
+   "id": "L11",
+   "who": "noor",
+   "text": "Fix two: give each container a limit. Memory, five hundred megabytes.",
+   "emph": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "mood": "decisive"
+  },
+  {
+   "id": "L12",
+   "who": "pip",
+   "text": "Five hundred? That is a tiny room!",
+   "emph": [
+    1,
+    5
+   ],
+   "mood": "confused"
+  },
+  {
+   "id": "L13",
+   "who": "noor",
+   "text": "Fix three: cap the virtual machine itself, so it cannot grab more.",
+   "emph": [
+    1,
+    2,
+    5,
+    11
+   ],
+   "mood": "decisive"
+  },
+  {
+   "id": "L14",
+   "who": "pip",
+   "text": "Okay. Limits. I can live with limits.",
+   "emph": [
+    1,
+    6
+   ],
+   "mood": "quiet_joy"
+  },
+  {
+   "id": "L15",
+   "who": "noor",
+   "text": "Find the hog. Limit containers. Cap the virtual machine.",
+   "emph": [
+    0,
+    3,
+    5
+   ],
+   "mood": "triumphant",
+   "pauseBefore": 0.25
+  },
+  {
+   "id": "L16",
+   "who": "pip",
+   "text": "Done. I am only using five hundred megabytes now.",
+   "emph": [
+    3,
+    5
+   ],
+   "mood": "delighted"
+  }
+ ],
+ "music": {
+  "lift": "L10",
+  "impact": "L15",
+  "lpFrom": "L04",
+  "lpTo": "L09.end"
+ },
+ "set": {
+  "chalk": "",
+  "monitorActions": [
+   "docker run",
+   "docker ps",
+   "docker stats",
+   "docker stop"
+  ]
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "cam": "NOOR_CU",
+   "at": 0,
+   "move": "push",
+   "amount": 0.06
+  },
+  {
+   "id": "S02",
+   "cam": "WIDE",
+   "at": "L01.7",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S03",
+   "cam": "PIP_CU",
+   "at": "L02",
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "id": "S04",
+   "cam": "OTS_PIP",
+   "at": "L03",
+   "move": "static",
+   "amount": 0
+  },
+  {
+   "id": "S05",
+   "cam": "NOOR_CU",
+   "at": "L04",
+   "move": "push",
+   "amount": 0.06,
+   "whoosh": true
+  },
+  {
+   "id": "S06",
+   "cam": "TOPDOWN",
+   "at": "L04.7",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S07",
+   "cam": "NOOR_CU",
+   "at": "L05",
+   "move": "push",
+   "amount": 0.07
+  },
+  {
+   "id": "S08",
+   "cam": "WIDE",
+   "at": "L05.7",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S09",
+   "cam": "PIP_CU",
+   "at": "L06",
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "id": "S10",
+   "cam": "OTS_NOOR",
+   "at": "L07",
+   "move": "drift",
+   "amount": 0.04
+  },
+  {
+   "id": "S11",
+   "cam": "DOLLY",
+   "at": "L07.7",
+   "move": "track",
+   "amount": 0
+  },
+  {
+   "id": "S12",
+   "cam": "NOOR_CU",
+   "at": "L08",
+   "move": "push",
+   "amount": 0.06
+  },
+  {
+   "id": "S13",
+   "cam": "TWO_SHOT",
+   "at": "L08.8",
+   "move": "push",
+   "amount": 0.04
+  },
+  {
+   "id": "S14",
+   "cam": "PIP_CU",
+   "at": "L09",
+   "move": "push",
+   "amount": 0.06
+  },
+  {
+   "id": "S15",
+   "cam": "NOOR_CU",
+   "at": "L10",
+   "move": "push",
+   "amount": 0.06,
+   "whoosh": true
+  },
+  {
+   "id": "S16",
+   "cam": "WIDE",
+   "at": "L10.7",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S17",
+   "cam": "NOOR_CU",
+   "at": "L11",
+   "move": "push",
+   "amount": 0.09
+  },
+  {
+   "id": "S18",
+   "cam": "DOLLY",
+   "at": "L11.7",
+   "move": "track",
+   "amount": 0
+  },
+  {
+   "id": "S19",
+   "cam": "PIP_CU",
+   "at": "L12",
+   "move": "push",
+   "amount": 0.08
+  },
+  {
+   "id": "S20",
+   "cam": "NOOR_CU",
+   "at": "L13",
+   "move": "push",
+   "amount": 0.06,
+   "whoosh": true
+  },
+  {
+   "id": "S21",
+   "cam": "WIDE",
+   "at": "L13.7",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S22",
+   "cam": "OTS_PIP",
+   "at": "L14",
+   "move": "drift",
+   "amount": 0.04
+  },
+  {
+   "id": "S23",
+   "cam": "NOOR_CU",
+   "at": "L15",
+   "move": "push",
+   "amount": 0.07,
+   "whoosh": true
+  },
+  {
+   "id": "S24",
+   "cam": "WIDE",
+   "at": "L15.5",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S25",
+   "cam": "TWO_SHOT",
+   "at": "L16",
+   "move": "push",
+   "amount": 0.05
+  }
+ ],
+ "overlays": [
+  {
+   "id": "O01",
+   "type": "title",
+   "from": 0,
+   "to": "L02",
+   "props": {
+    "lines": [
+     "Why Docker",
+     "Eats Your Memory"
+    ]
+   },
+   "beats": []
+  },
+  {
+   "id": "O02",
+   "type": "chip",
+   "from": "L01.10",
+   "to": "L02",
+   "props": {
+    "text": "one container",
+    "icon": ""
+   },
+   "beats": []
+  },
+  {
+   "id": "O03",
+   "type": "counter",
+   "from": "L02.9",
+   "to": "L04",
+   "props": {
+    "label": "GB used",
+    "from": 1,
+    "to": 6
+   },
+   "beats": [
+    {
+     "at": "L02.10",
+     "do": "set",
+     "target": 2
+    },
+    {
+     "at": "L03.4",
+     "do": "set",
+     "target": 6
+    }
+   ]
+  },
+  {
+   "id": "O04",
+   "type": "reasonCard",
+   "from": "L04",
+   "to": "L06",
+   "props": {
+    "items": [
+     "No limit by default",
+     "Hidden VM keeps it"
+    ],
+    "pill": "WHY IT FILLS UP",
+    "lead": "2 REASONS"
+   },
+   "beats": [
+    {
+     "at": "L04.7",
+     "do": "reveal",
+     "target": 0
+    }
+   ]
+  },
+  {
+   "id": "O05",
+   "type": "reasonCard",
+   "from": "L07",
+   "to": "L09",
+   "props": {
+    "items": [
+     "No limit by default",
+     "Hidden VM keeps it"
+    ],
+    "pill": "WHY IT FILLS UP",
+    "lead": "2 REASONS"
+   },
+   "beats": [
+    {
+     "at": "L07",
+     "do": "reveal",
+     "target": 0
+    },
+    {
+     "at": "L07.11",
+     "do": "reveal",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "O06",
+   "type": "fixCard",
+   "from": "L10",
+   "to": "L11",
+   "props": {
+    "num": 1,
+    "title": "FIND THE HOG",
+    "code": "docker stats",
+    "extra": "none",
+    "notes": [],
+    "pill": "FIX"
+   },
+   "beats": []
+  },
+  {
+   "id": "O07",
+   "type": "fixCard",
+   "from": "L11",
+   "to": "L12",
+   "props": {
+    "num": 2,
+    "title": "SET A LIMIT",
+    "code": "--memory=500m",
+    "extra": "none",
+    "notes": [],
+    "pill": "FIX"
+   },
+   "beats": []
+  },
+  {
+   "id": "O08",
+   "type": "fixCard",
+   "from": "L13",
+   "to": "L14",
+   "props": {
+    "num": 3,
+    "title": "CAP THE VM",
+    "code": "memory=4GB",
+    "extra": "none",
+    "notes": [],
+    "pill": "FIX"
+   },
+   "beats": []
+  },
+  {
+   "id": "O09",
+   "type": "chip",
+   "from": "L14.4",
+   "to": "L15",
+   "props": {
+    "text": "limits OK",
+    "icon": ""
+   },
+   "beats": []
+  },
+  {
+   "id": "O10",
+   "type": "recapCard",
+   "from": "L15",
+   "to": "L16",
+   "props": {
+    "rows": [
+     "Find the hog",
+     "Limit containers",
+     "Cap the VM"
+    ],
+    "stamp": "No more bloat"
+   },
+   "beats": [
+    {
+     "at": "L15.0",
+     "do": "tick",
+     "target": 0
+    },
+    {
+     "at": "L15.3",
+     "do": "tick",
+     "target": 1
+    },
+    {
+     "at": "L15.5",
+     "do": "tick",
+     "target": 2
+    },
+    {
+     "at": "L15.8",
+     "do": "stamp"
+    }
+   ]
+  }
+ ],
+ "acting": [
+  {
+   "who": "noor",
+   "at": 0,
+   "expr": "explaining",
+   "gesture": "typing",
+   "look": "monitor",
+   "seated": 1,
+   "holding": "none"
+  },
+  {
+   "who": "pip",
+   "at": 0,
+   "expr": "happy",
+   "gesture": "idle",
+   "look": "other",
+   "holding": "none"
+  },
+  {
+   "who": "noor",
+   "at": "L01.3",
+   "gesture": "pointScreen"
+  },
+  {
+   "who": "noor",
+   "at": "L01.7",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L02",
+   "expr": "eager",
+   "gesture": "wave",
+   "look": "camera"
+  },
+  {
+   "who": "noor",
+   "at": "L03",
+   "expr": "deadpan",
+   "gesture": "palmUp",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L03",
+   "expr": "sheepish",
+   "gesture": "idle",
+   "look": "other"
+  },
+  {
+   "who": "noor",
+   "at": "L04",
+   "expr": "explaining",
+   "gesture": "idle",
+   "look": "camera"
+  },
+  {
+   "who": "noor",
+   "at": "L04.7",
+   "gesture": "palmUp"
+  },
+  {
+   "who": "pip",
+   "at": "L04",
+   "expr": "focused"
+  },
+  {
+   "who": "noor",
+   "at": "L05",
+   "gesture": "idle"
+  },
+  {
+   "who": "pip",
+   "at": "L06",
+   "expr": "focused",
+   "gesture": "shrug",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L06.4",
+   "gesture": "idle"
+  },
+  {
+   "who": "noor",
+   "at": "L07",
+   "expr": "worried",
+   "gesture": "palmUp",
+   "seated": 0,
+   "look": "other"
+  },
+  {
+   "who": "noor",
+   "at": "L08",
+   "expr": "explaining",
+   "gesture": "idle",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L09",
+   "expr": "idea",
+   "gesture": "pointUp",
+   "look": "camera"
+  },
+  {
+   "who": "noor",
+   "at": "L10",
+   "expr": "determined",
+   "gesture": "countOne",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L10",
+   "expr": "focused",
+   "gesture": "idle",
+   "look": "other"
+  },
+  {
+   "who": "noor",
+   "at": "L11",
+   "gesture": "countTwo",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L12",
+   "expr": "shocked",
+   "gesture": "idle",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L12.3",
+   "expr": "proud"
+  },
+  {
+   "who": "noor",
+   "at": "L13",
+   "expr": "determined",
+   "gesture": "countThree",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L14",
+   "expr": "relieved",
+   "gesture": "nod",
+   "look": "other"
+  },
+  {
+   "who": "noor",
+   "at": "L15",
+   "expr": "delighted",
+   "gesture": "idle",
+   "look": "camera"
+  },
+  {
+   "who": "noor",
+   "at": "L15.5",
+   "gesture": "fistPump"
+  },
+  {
+   "who": "pip",
+   "at": "L16",
+   "expr": "proud",
+   "gesture": "idle",
+   "look": "camera"
+  },
+  {
+   "who": "noor",
+   "at": "L16",
+   "expr": "delighted",
+   "gesture": "idle",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L16.5",
+   "gesture": "highFive"
+  },
+  {
+   "who": "noor",
+   "at": "L16.5",
+   "gesture": "highFive"
+  }
+ ],
+ "pathStart": "desk",
+ "path": [
+  {
+   "type": "hold",
+   "from": 0,
+   "to": "L07",
+   "face": "noor"
+  },
+  {
+   "type": "move",
+   "from": "L07",
+   "to": "L08",
+   "a": "desk",
+   "b": "loop:0"
+  },
+  {
+   "type": "hold",
+   "from": "L08",
+   "to": "L09",
+   "face": "noor"
+  },
+  {
+   "type": "loop",
+   "from": "L09",
+   "to": "L10",
+   "laps": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "type": "hold",
+   "from": "L10",
+   "to": "L12",
+   "face": "noor"
+  },
+  {
+   "type": "move",
+   "from": "L12",
+   "to": "L13",
+   "a": "loop:1",
+   "b": "desk"
+  },
+  {
+   "type": "hold",
+   "from": "L13",
+   "to": "END",
+   "face": "noor"
+  }
+ ],
+ "events": {
+  "monitorDone": "L16.0",
+  "typingUntil": "L01.3"
+ }
+}
