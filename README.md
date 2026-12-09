@@ -2,15 +2,30 @@
 
 # animated-explainer-short
 
-**A Claude skill that turns a topic into a 58-second vertical 3D animated explainer.**<br>
-Free tools. No GPU. Script, voices, music, captions and MP4 included.
+**A Claude skill that turns any topic into a 55-second animated explainer video.**
 
-![Claude skill](https://img.shields.io/badge/Claude_Code-skill-D97757?style=flat-square)
+Describe a topic. Claude writes the script, you approve it,<br>
+and you get a vertical MP4 with characters, voices, music and captions.
+
+<br>
+
+![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-D97757?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
 ![HyperFrames](https://img.shields.io/badge/HyperFrames-111111?style=flat-square)
-![Kokoro](https://img.shields.io/badge/Kokoro--82M-TTS-555555?style=flat-square)
+![Kokoro TTS](https://img.shields.io/badge/Kokoro--82M-555555?style=flat-square)
+![Free](https://img.shields.io/badge/Free_tools-no_GPU_needed-2EAD33?style=flat-square)
+
+[**Install**](#install) · [**How it works**](#how-it-works) · [**Examples**](#examples)
+
+<br>
+
+<img src=".github/assets/cover.jpg" alt="Frames from a generated video: a title card, the robot Pip, a fix card and a recap checklist" width="100%">
 
 </div>
+
+<br>
+
+<a id="install"></a>
 
 ## 🚀 Install
 
@@ -21,121 +36,41 @@ npx skills add DevloperHS/animated-explainer-short
 Then ask Claude Code:
 
 ```text
-make an explainer short about how DNS works
+make an explainer short about why Docker fills up my memory
 ```
 
-Or run `/animated-explainer-short`.
+That's it. Claude does the rest, including setting up the tools the first time.
 
-<details>
-<summary>Install manually instead</summary>
-
-<br>
-
-```bash
-git clone https://github.com/DevloperHS/animated-explainer-short.git
-mkdir -p ~/.claude/skills
-cp -r animated-explainer-short/skill ~/.claude/skills/animated-explainer-short
-```
-
-On Windows PowerShell, copy `skill\` to `$HOME\.claude\skills\animated-explainer-short`.
-
-</details>
-
-## ✨ What you get
-
-| | |
-|:---|:---|
-| 🎬 **Video** | 720x1280, 30 fps MP4, two original 3D characters, ~25 shots |
-| 🎙️ **Voices** | Kokoro TTS with per-line emotion (Praat) and lip sync (Rhubarb) |
-| 🎵 **Audio** | Generated music and SFX, mixed to -15 LUFS |
-| 🅰️ **Text** | Word-highlight captions and one on-screen card per beat |
-
-The sample film is *"Why your AI agent runs in circles"*, all original.
+<a id="how-it-works"></a>
 
 ## ⚙️ How it works
 
 ```mermaid
 flowchart LR
-    A["📝 topic.json<br/>script, shots, cards"] --> B["🎙️ Voices"] --> C["👄 Lip sync<br/>+ timings"] --> D["🎵 Mix"] --> E["🎬 Render MP4"]
+    A["💬 You give<br/>a topic"] --> B["📝 Claude writes<br/>the script"] --> C["✅ You approve<br/>or edit it"] --> D["🎬 Claude builds<br/>and renders"] --> E["📦 MP4"]
 ```
 
-One file, `topics/<slug>/topic.json`, describes a whole film. Audio comes first; cuts, cards and sound effects are anchored to the spoken timings (`"L10.5"` = word 5 of line 10), then HyperFrames renders the Three.js scene to video.
+1. **Script:** Claude drafts about 16 lines of dialogue between two characters, plus the on-screen cards.
+2. **Approval:** you read the script and ask for changes. Nothing is generated before you say yes.
+3. **Video:** Claude makes the voices, music and scene and renders the MP4. A 55 s film takes about 1.5 minutes with a GPU, and 25-35 minutes without.
 
-Three ready topics ship with the repo:
+| You get | |
+|:---|:---|
+| 🎬 **Video** | 720x1280 MP4, two animated 3D characters, ~25 shots |
+| 🎙️ **Voices** | Emotional text-to-speech with lip sync |
+| 🎵 **Audio** | Generated music and sound effects, mixed to -15 LUFS |
+| 🅰️ **Text** | Word-highlight captions and one card per beat |
 
-| Topic | Profile | Use it for |
-|:---|:---|:---|
-| [`examples/dns`](examples/dns/topic.json) | `generic` | **The template.** Copy it for a new film. |
-| [`examples/docker-memory`](examples/docker-memory/topic.json) | `generic` | A second example: why Docker fills up your memory. |
-| [`topics/agent-loops`](topics/agent-loops/topic.json) | `agent-loops` | The original sample, with hand-fitted props (coins, tickets, gate). |
+Needs Claude Code, Node.js and Chrome. Claude checks the rest (Python, ffmpeg) and tells you if anything is missing.
+
+<a id="examples"></a>
+
+## 🎞️ Examples
+
+Ready-made topics you can ask Claude to build or adapt:
+
+- [`examples/docker-memory`](examples/docker-memory/topic.json): why Docker fills up your memory
+- [`examples/dns`](examples/dns/topic.json): how DNS finds websites
 
 > [!NOTE]
-> Render speed depends on your machine: ~1.5 min for a 53 s film with a GPU, ~25-35 min with software WebGL (~0.8 s per frame).
-
-## 🧰 Requirements
-
-Python 3.10+, Node.js 20+, ffmpeg, and Chrome. The skill installs the rest; the commands are below.
-
-<details>
-<summary><b>Run the pipeline by hand</b></summary>
-
-<br>
-
-From the repo root:
-
-```bash
-pip install kokoro-onnx numpy scipy soundfile pocketsphinx praat-parselmouth pillow
-mkdir -p models tools/rhubarb video/data video/assets/audio/lines video/assets/data out
-
-# Kokoro models (~340 MB)
-curl -L -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-curl -L -o models/voices-v1.0.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-```
-
-Get [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync/releases) and copy the whole unzipped folder (executable and `res/`) into `tools/rhubarb/`. Linux, macOS and Windows (`rhubarb.exe`) are found automatically.
-
-```bash
-T=examples/dns/topic.json
-python pipeline/tts.py $T          # voices + timing
-python pipeline/align.py $T        # word timings
-python pipeline/lipsync.py         # mouth shapes
-python pipeline/build_data.py $T   # shots, cards, film-data.js
-python pipeline/mix.py             # music + SFX + voice -> mix.wav
-
-cd video
-npx --yes hyperframes@0.10.25 render --quality standard -o ../out/film.mp4
-```
-
-Cheap preview of a few seconds: add `--start 10 --end 13 --quality draft`.
-
-</details>
-
-<details>
-<summary><b>Make your own topic by hand</b></summary>
-
-<br>
-
-```bash
-cp -r examples/dns topics/my-topic    # then edit topics/my-topic/topic.json
-```
-
-Edit the script, moods, shots, cards, acting and music anchors, then run the commands above with `T=topics/my-topic/topic.json`. Every field is documented in [`topics/SCHEMA.md`](topics/SCHEMA.md). The pipeline checks your numbers and tells you what to fix (script length, missing pronunciations, shot lengths, music timing).
-
-New topics use the `generic` profile: nine built-in camera angles, eight card types, the same two characters and set. New props (coins, gates, tickets) need scene code; see `director_generic.js`.
-
-</details>
-
-## 🗂️ Structure
-
-```text
-skill/      # the Claude skill (SKILL.md)
-examples/   # two ready generic topics: dns (the template) and docker-memory
-topics/     # your films (topics/<slug>/topic.json), the original agent-loops sample, and SCHEMA.md
-pipeline/   # Python: tts, emote, align, lipsync, build_data, music, sfx, mix
-video/      # HyperFrames project + Three.js scene
-PLAN.md     # original plan for the agent-loops sample film
-```
-
-## ⚠️ Limits
-
-Slow without a GPU. Synthetic voices. Generic topics have no custom props. The quality check judges stills and loudness stats only; nobody has verified the audio by ear.
+> Videos use the built-in characters, set, cameras and card types. Voices are synthetic, and the script is Claude's draft, so read it before you approve.
