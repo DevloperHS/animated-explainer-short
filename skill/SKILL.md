@@ -25,7 +25,7 @@ Needs Python 3.10+, Node 20+, ffmpeg/ffprobe on PATH, and Chrome (HyperFrames dr
 
 ## 2. Write the topic
 
-Everything about a film lives in **one file**: `topics/<slug>/topic.json`. Copy `topics/dns/topic.json` (generic profile) and rewrite it. Read `topics/SCHEMA.md` for every field. Never edit the Python for content, and do not copy the `agent-loops` topic (its picture work is hand-fitted to that film).
+Everything about a film lives in **one file**: `topics/<slug>/topic.json`. Copy `examples/dns/topic.json` (generic profile) and rewrite it. Read `topics/SCHEMA.md` for every field. Never edit the Python for content, and do not copy the `agent-loops` topic (its picture work is hand-fitted to that film).
 
 Content rules:
 - **Script:** 15-17 short lines, two speakers (human explainer + cute robot who is the problem or asks the naive question). Structure: hook, why, 3 steps or fixes, recap, payoff. One idea per line. ~140-170 words total. Mark 2-4 emphasis words per line (`emph`, 0-based word indices) and give every line a `mood`.

@@ -61,12 +61,12 @@ flowchart LR
 
 One file, `topics/<slug>/topic.json`, describes a whole film. Audio comes first; cuts, cards and sound effects are anchored to the spoken timings (`"L10.5"` = word 5 of line 10), then HyperFrames renders the Three.js scene to video.
 
-Three topics ship with the repo:
+Three ready topics ship with the repo:
 
 | Topic | Profile | Use it for |
 |:---|:---|:---|
-| [`topics/dns`](topics/dns/topic.json) | `generic` | **The template.** Copy it for a new film. |
-| [`topics/docker-memory`](topics/docker-memory/topic.json) | `generic` | A second example: why Docker fills up your memory. |
+| [`examples/dns`](examples/dns/topic.json) | `generic` | **The template.** Copy it for a new film. |
+| [`examples/docker-memory`](examples/docker-memory/topic.json) | `generic` | A second example: why Docker fills up your memory. |
 | [`topics/agent-loops`](topics/agent-loops/topic.json) | `agent-loops` | The original sample, with hand-fitted props (coins, tickets, gate). |
 
 > [!NOTE]
@@ -95,7 +95,7 @@ curl -L -o models/voices-v1.0.bin  https://github.com/thewh1teagle/kokoro-onnx/r
 Get [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync/releases) and copy the whole unzipped folder (executable and `res/`) into `tools/rhubarb/`. Linux, macOS and Windows (`rhubarb.exe`) are found automatically.
 
 ```bash
-T=topics/dns/topic.json
+T=examples/dns/topic.json
 python pipeline/tts.py $T          # voices + timing
 python pipeline/align.py $T        # word timings
 python pipeline/lipsync.py         # mouth shapes
@@ -116,7 +116,7 @@ Cheap preview of a few seconds: add `--start 10 --end 13 --quality draft`.
 <br>
 
 ```bash
-cp -r topics/dns topics/my-topic    # then edit topics/my-topic/topic.json
+cp -r examples/dns topics/my-topic    # then edit topics/my-topic/topic.json
 ```
 
 Edit the script, moods, shots, cards, acting and music anchors, then run the commands above with `T=topics/my-topic/topic.json`. Every field is documented in [`topics/SCHEMA.md`](topics/SCHEMA.md). The pipeline checks your numbers and tells you what to fix (script length, missing pronunciations, shot lengths, music timing).
@@ -129,7 +129,8 @@ New topics use the `generic` profile: nine built-in camera angles, eight card ty
 
 ```text
 skill/      # the Claude skill (SKILL.md)
-topics/     # one topic.json per film (dns = template, docker-memory = example, agent-loops = sample) + SCHEMA.md
+examples/   # two ready generic topics: dns (the template) and docker-memory
+topics/     # your films (topics/<slug>/topic.json), the original agent-loops sample, and SCHEMA.md
 pipeline/   # Python: tts, emote, align, lipsync, build_data, music, sfx, mix
 video/      # HyperFrames project + Three.js scene
 PLAN.md     # original plan for the agent-loops sample film

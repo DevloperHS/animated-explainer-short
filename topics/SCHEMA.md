@@ -1,6 +1,6 @@
 # topic.json reference
 
-One file describes a whole film. Copy `topics/dns/topic.json` (generic profile, the template for new topics) and edit it.
+One file describes a whole film. Copy `examples/dns/topic.json` (generic profile, the template for new topics) and edit it.
 Run any pipeline step with `python pipeline/<step>.py topics/<slug>/topic.json` (`build_data.py` and `tts.py` read it; `align`, `lipsync` and `mix` read what those wrote).
 
 ## Anchors
