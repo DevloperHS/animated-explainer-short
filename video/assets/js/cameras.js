@@ -130,7 +130,10 @@ export function computeCamera(st, A, dir) {
       case 'NOTES': pos = PL(0.46, 1.14, -0.18); tg = PL(0.045, 0.41, 0.33); fov = 38; shiftY = 140; shake = 0.5; break;
       case 'NOOR_CU': pos = at(H, 0.45, 0, 2.4); tg = at(H, 0.04, -0.05, 0); fov = 30; noorFace(575); break;
       case 'NOOR_ECU': pos = at(H, 0.24, -0.01, 1.4); tg = at(H, 0, -0.02, 0); fov = 26; face = [at(H, 0, 0.02, 0.13), 425]; break;
-      case 'PIP_CU': pos = PL(0.2, 0.66, 2.45); tg = PL(0, 0.58, 0); fov = 34; pipFace(600); shake = 0.7; break;
+      case 'PIP_CU': {   // camera always on the room side of pip (even while it drives away), never looking into a wall
+        const cy = Math.atan2(0.9 - pip.x, 4.3 - pip.z), PC = (x, y, z) => V(x, y, z).applyAxisAngle(UP, cy).add(V(pip.x, 0, pip.z));
+        pos = PC(0.2, 0.66, 2.45); tg = PC(0, 0.58, 0); fov = 34; face = [PC(0, 0.6, 0.13), 600]; shake = 0.7; break;
+      }
       case 'OTS_NOOR': {   // side-on two-shot, Noor and Pip both in frame (same framing the sample film uses for the hand-over)
         pos = V(1.75, 1.42, -0.2).lerp(V(1.55, 1.38, -0.28), smooth(u)); tg = V(-1.5, 0.9, -1.32); fov = 49; face = [V(pip.x, 0.6, pip.z), 820]; shake = 0.4; break;
       }
