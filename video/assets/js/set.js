@@ -79,6 +79,7 @@ class Batch {
 const lambert = (o = {}) => new THREE.MeshLambertMaterial({ flatShading: true, ...o });
 
 export function buildSet(scene) {
+  const SET_CFG = (window.FILM && window.FILM.edl && window.FILM.edl.set) || {};   // topic.json "set": chalk text, monitor lines
   const root = new THREE.Group(); root.name = 'set'; scene.add(root);
   const R = rng(7);
   const rr = (a, b) => a + (b - a) * R();
@@ -162,11 +163,11 @@ export function buildSet(scene) {
     g.fillStyle = '#F6EDD8'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, 70); g.fill();
     g.fillStyle = '#101B28'; g.beginPath(); g.roundRect(18, 18, w - 36, h - 36, 58); g.fill();
     g.font = 'bold 112px "DejaVu Sans Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#FFFFFF'; g.fillText('tried: config', w / 2, h / 2 + 4);
+    g.fillStyle = '#FFFFFF'; g.fillText(SET_CFG.chalk || '', w / 2, h / 2 + 4);
   });
   const chalk = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.281),
     new THREE.MeshBasicMaterial({ map: chalkTex, transparent: true, depthWrite: false, color: '#EDEDED' }));
-  chalk.rotation.x = -Math.PI / 2; chalk.position.set(0, 0.013, LOOP_R); chalk.renderOrder = 1; root.add(chalk);
+  chalk.rotation.x = -Math.PI / 2; chalk.position.set(0, 0.013, LOOP_R); chalk.renderOrder = 1; chalk.visible = !!SET_CFG.chalk; root.add(chalk);
 
   // ---------- walls ----------
   const brickRow = (axis, at, from, to, rows, y0 = 0) => {
@@ -377,7 +378,7 @@ export function buildSet(scene) {
     } else if (mode !== 'off') {
       g.fillStyle = '#26394A'; g.fillRect(0, 0, 384, 36);
       ['#FF5A5A', '#FFB347', '#6FF2D4'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(20 + i * 24, 18, 7, 0, 7); g.fill(); });
-      const acts = ['read config.yaml', 'run tests', 'check config', 'read config.yaml'];
+      const acts = (SET_CFG.monitorActions && SET_CFG.monitorActions.length === 4) ? SET_CFG.monitorActions : ['read file', 'run step', 'check result', 'write note'];
       g.font = 'bold 22px "DejaVu Sans Mono", monospace';
       for (let i = 0; i < 5; i++) {
         const n = step - 4 + i;

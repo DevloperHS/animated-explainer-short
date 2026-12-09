@@ -6,3 +6,6 @@ video/assets/audio/
 video/assets/data/
 video/data/
 __pycache__/
+sandbox/
+video/.hyperframes/
+video/renders/

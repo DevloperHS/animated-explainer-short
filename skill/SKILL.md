@@ -5,42 +5,76 @@ description: "Build a 45-60s vertical 3D animated explainer video (script, voice
 
 # Animated explainer short
 
-Turns a topic into a 9:16, 720x1280, 30 fps, ~58 s animated MP4 with two original characters, a 3D set, emotional voices, music, SFX, captions and on-screen cards. Everything is free and runs in a sandbox with no GPU.
+Turns a topic into a 9:16, 720x1280, 30 fps, ~55 s animated MP4: two original characters (Noor the developer, Pip the robot), a 3D set, emotional voices, music, SFX, captions and on-screen cards. All free tools. The code lives in the repo below; this file is the workflow.
 
-## Stack
+## 1. Setup (once per machine)
 
-- **Render:** HyperFrames (`npx skills add heygen-com/hyperframes`, CLI `npx hyperframes render`). HTML to deterministic MP4.
-- **3D:** Three.js + GSAP, vendored locally (no CDN, no fetch).
-- **Voices:** Kokoro-82M via `kokoro-onnx` (female `af_heart`, male `am_puck`).
-- **Word timing:** pocketsphinx forced alignment (fallback: proportional).
-- **Lip sync:** Rhubarb (visemes A-H, X).
-- **Voice emotion:** `praat-parselmouth` (pitch/duration edits).
-- **Music + SFX:** generated in numpy; mix to -15 LUFS with ffmpeg ebur128.
-- **Check:** blind critic subagent (see Loop).
+Work in a fresh folder. The repo is the toolkit; do not rebuild it from memory.
 
-Software WebGL is slow: ~0.8 s/frame, a 58 s render takes ~25-35 min. Run it in the background and poll with `sleep`. Never render to check small changes; screenshot single frames with puppeteer-core and system Chrome.
+```bash
+git clone https://github.com/DevloperHS/animated-explainer-short.git film && cd film
+pip install kokoro-onnx numpy scipy soundfile pocketsphinx praat-parselmouth pillow
+mkdir -p models tools/rhubarb video/data video/assets/audio/lines video/assets/data out
+curl -L -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx   # ~310 MB
+curl -L -o models/voices-v1.0.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin    # ~27 MB
+```
 
-## Steps
+Rhubarb Lip Sync: download the zip for the OS from https://github.com/DanielSWolf/rhubarb-lip-sync/releases (e.g. `gh release download --repo DanielSWolf/rhubarb-lip-sync -p "*Windows.zip"`), unzip it and copy its contents (the executable **and** the `res/` folder) into `tools/rhubarb/`. `lipsync.py` finds `rhubarb` or `rhubarb.exe` there.
 
-1. **Script.** 14-18 short lines, two speakers (human explainer + cute agent/robot who is the problem). Structure: problem, why, 3 fixes, recap, payoff. One idea per line. Mark emphasis words per line.
-2. **Shot list.** ~25 shots, 1.2-4.5 s each, mean <= 3 s. Vary cameras: close-ups, over-shoulder, top-down, wide, dolly. A visual metaphor for the core concept (e.g. cards = tokens). One overlay card per beat, in the upper third.
-3. **Audio first.** TTS each line, trim, level-match, place with gaps (0.18 same speaker, 0.28 change). Fit total to 57-61 s by adjusting global speed (floor ~0.9). Align words, run Rhubarb, write data to one `film-data.js` (`window.FILM`).
-4. **Emotion in voices.** Kokoro alone is flat (~3 semitone pitch SD). Per line, post-process with Praat Manipulation: expand pitch about the median (x1.5-2.1), shift by mood, lift emphasised words (+3-4.5 st, stretch 1.1-1.3x, +2-3 dB), rise on questions, fall on statements, small slow wobble. Per-line gain and a speed tweak per mood (excited faster, deadpan slower). Target pitch SD 4.5-5.5 st. Use light compression (<= 1.7:1) so dynamics survive. After this, re-run align, lip sync and data build, and update any hard-coded cue times (SFX hits, card feeds) by the timing shift.
-5. **Scene.** Build in `index.html` + JS modules: set, characters, stage (DoF, glow, grade, vignette, FXAA), director, cameras, fx, overlays, captions. Bottom captions with the active word highlighted; keep them off faces.
-6. **Determinism rules (HyperFrames).** Paused GSAP timeline at `window.__timelines.main`. Seek via the `hf-seek` event and `window.__hf.buildReady`. No `Math.random`, `Date.now`, rAF or fetch. Set `data-duration` everywhere to the real duration.
-7. **Render and deliver.** Render, ffprobe the duration, check loudness, send the MP4 and a source zip.
+Needs Python 3.10+, Node 20+, ffmpeg/ffprobe on PATH, and Chrome (HyperFrames drives it). Verify: `ffmpeg -version`, `node --version`, `tools/rhubarb/rhubarb --version`.
 
-## Character and look rules (learned the hard way)
+## 2. Write the topic
 
-- Skin must be a **separate smooth material**: high-res sphere (40x28), position-welded smooth normals, no flat shading, skin-coloured eyelids/neck/hands, self-light ~0.55 so cool lights cannot make grey/green patches. No dark nose cone, no blush discs.
-- Palette: avoid orange-on-orange. Use cool dark set with warm rim light and one hot accent.
-- Low 3/4 camera, not top-down, for readable acting. Characters should face camera on key lines.
-- Cards must be readable at phone size.
+Everything about a film lives in **one file**: `topics/<slug>/topic.json`. Copy `topics/dns/topic.json` (generic profile) and rewrite it. Read `topics/SCHEMA.md` for every field. Never edit the Python for content, and do not copy the `agent-loops` topic (its picture work is hand-fitted to that film).
 
-## Loop (quality)
+Content rules:
+- **Script:** 15-17 short lines, two speakers (human explainer + cute robot who is the problem or asks the naive question). Structure: hook, why, 3 steps or fixes, recap, payoff. One idea per line. ~140-170 words total. Mark 2-4 emphasis words per line (`emph`, 0-based word indices) and give every line a `mood`.
+- **Shots:** ~24, each 1-4.5 s, mean <= 3 s. Vary cameras (close-ups, OTS, top-down, wide, dolly). Cut on word anchors (`"L05.10"`).
+- **Cards:** one per beat, short text, upper third. A visual metaphor for the core idea.
+- **Words the speech aligner does not know** (acronyms, jargon) need `pronunciations` (ARPABET). The pipeline names any that are missing.
+- **Music:** `lift` is where the mood turns positive, `impact` a recap line 14-32 s later.
 
-Max 6 rounds. Planner (Opus-class, medium effort) writes the plan. Atomic builders (Sonnet-class), max 3 in parallel, each owning separate files. After each render, a **blind critic** (Opus-class) gets frames plus audio stats of two videos (ours and a reference) in random slots and must say which is real and list harsh defects. Swap slots every round; critics show position bias. Fix the defects, repeat. Stop when the critic cannot pick the generated one. Be honest in the hand-off: the critic sees stills only, nobody has heard the audio.
+**Approval gate:** before any build step, show the user the script (speaker and text per line, plus the title and the 3 key points) and ask for approval or edits. If the description was vague, ask about audience and tone in the same message. Do not run `tts.py` or render until they approve; a rewrite after audio exists means redoing every step.
 
-## Hand-off
+## 3. Build
 
-State what is wrong and what was skipped. Do not oversell. The video is original (own script, characters, set), not a clone of any reference.
+From the repo root, in order. Each step takes the topic path where shown.
+
+```bash
+T=topics/<slug>/topic.json
+python pipeline/tts.py $T          # voices + emotion + timing        (~1-2 min on CPU)
+python pipeline/align.py $T        # word timings
+python pipeline/lipsync.py         # Rhubarb mouth shapes
+python pipeline/build_data.py $T   # shots, cards, path, film-data.js, acceptance checks
+python pipeline/mix.py             # music + SFX + voice -> mix.wav, -15 LUFS
+cd video
+npx --yes hyperframes@0.10.25 check
+npx --yes hyperframes@0.10.25 render --start 10 --end 13 --quality draft -o ../out/probe.mp4   # cheap probe
+npx --yes hyperframes@0.10.25 render --quality standard -o ../out/<slug>.mp4                   # full render
+```
+
+Common failures and fixes:
+- `D=... out of range`: the script is too short or long. Edit the text, or set `"duration": [min, max]`.
+- `no pronunciation for 'x'`: add it to `pronunciations`.
+- `music: impact-lift must be 14-32 s` or `final chord ... leaves < 1 s`: move `lift`/`impact`.
+- `shot lengths`: split long shots, merge sub-0.8 s ones.
+- If a render looks wrong, screenshot **one frame** (probe render, then `ffmpeg -ss 1 -i probe.mp4 -frames:v 1 f.png`) rather than re-rendering everything. With no GPU, rendering is slow (~0.8 s per frame, ~25-35 min); run it in the background.
+
+## 4. Verify and hand off
+
+```bash
+ffprobe -v error -show_entries format=duration -of csv=p=0 out/<slug>.mp4      # matches the topic duration
+ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -n 12     # about -15 LUFS, peak <= -1 dBTP
+```
+
+Look at a few frames from the finished MP4: faces visible and not covered by cards, captions off faces, card text readable at phone size. Be honest in the hand-off: say what is wrong and what was skipped; nobody has heard the audio unless the user did. The film is original (own script, characters, set).
+
+## Rules that keep it working
+
+- **Determinism (HyperFrames):** paused GSAP timeline at `window.__timelines.main`, seek via the `hf-seek` event, no `Math.random`, `Date.now`, rAF or fetch in the scene, `data-duration` = real duration (`build_data.py` stamps it into `video/index.html`).
+- **Characters:** skin is a separate smooth material, high-res sphere, welded normals, no flat shading; faces turn to camera on key lines; cool dark set with warm rim light. Don't change the cast unless asked.
+- **Generic profile limits:** cameras `NOOR_CU NOOR_ECU PIP_CU OTS_PIP OTS_NOOR TWO_SHOT WIDE TOPDOWN DOLLY`; no coins/tickets/gate props; avoid `holding`. Adding a new prop means new code in `director_generic.js`, `fx.js` and `set.js`.
+
+## Optional quality loop
+
+Planner writes the topic, atomic builders own separate files, then a **blind critic** compares frames plus audio stats of the generated film against a reference (`pipeline/blind.py`, edit its `ref` path). Swap which slot holds ours each round (critics show position bias). Max 6 rounds; stop when the critic cannot pick the generated one.

@@ -1,0 +1,1290 @@
+{
+ "description": "Why your AI agent runs in circles: the sample film. Hand-fitted picture work lives in director.js under profile \"agent-loops\".",
+ "profile": "agent-loops",
+ "title": [
+  "Why Your AI Agent",
+  "Runs In Circles"
+ ],
+ "voices": {
+  "noor": [
+   "af_heart",
+   1.05
+  ],
+  "pip": [
+   "am_puck",
+   1.1
+  ]
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "who": "noor",
+   "text": "Why is my agent still running? It's been forty minutes.",
+   "emph": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "mood": {
+    "exp": 1.9,
+    "shift": 0.5,
+    "emph": 4.0,
+    "stretch": 1.18,
+    "tilt": -1.0,
+    "end": 3.5,
+    "jit": 0.5,
+    "gain": 1.0,
+    "ewords": 2.5
+   }
+  },
+  {
+   "id": "L02",
+   "who": "pip",
+   "text": "Almost done! Checking the config file again.",
+   "emph": [
+    6
+   ],
+   "rate": 1.04,
+   "mood": {
+    "exp": 1.9,
+    "shift": 2.5,
+    "emph": 3.5,
+    "stretch": 1.1,
+    "tilt": 0.5,
+    "end": 1.0,
+    "jit": 0.7,
+    "gain": 1.5,
+    "ewords": 2.0
+   }
+  },
+  {
+   "id": "L03",
+   "who": "noor",
+   "text": "That's the ninth time.",
+   "emph": [
+    2
+   ],
+   "rate": 0.92,
+   "mood": {
+    "exp": 1.5,
+    "shift": -1.5,
+    "emph": 2.5,
+    "stretch": 1.3,
+    "tilt": -2.5,
+    "end": -3.5,
+    "jit": 0.2,
+    "gain": -1.5,
+    "ewords": 1.5
+   }
+  },
+  {
+   "id": "L04",
+   "who": "noor",
+   "text": "Agents work in a loop: think, call a tool, read the result, repeat.",
+   "emph": [
+    4,
+    5,
+    8,
+    11,
+    12
+   ],
+   "mood": {
+    "exp": 1.7,
+    "shift": 0.5,
+    "emph": 3.0,
+    "stretch": 1.08,
+    "tilt": -0.5,
+    "end": -1.0,
+    "jit": 0.5,
+    "gain": 0.0,
+    "ewords": 2.0
+   }
+  },
+  {
+   "id": "L05",
+   "who": "noor",
+   "text": "And every lap re-sends the whole history, so each step costs more tokens than the last.",
+   "emph": [
+    5,
+    6,
+    11,
+    12
+   ],
+   "mood": {
+    "exp": 1.7,
+    "shift": -0.5,
+    "emph": 3.5,
+    "stretch": 1.12,
+    "tilt": -1.5,
+    "end": -2.0,
+    "jit": 0.4,
+    "gain": 0.0,
+    "ewords": 2.0
+   }
+  },
+  {
+   "id": "L06",
+   "who": "noor",
+   "text": "Two reasons it circles. One: nobody defined done.",
+   "emph": [
+    3,
+    7
+   ],
+   "mood": {
+    "exp": 1.6,
+    "shift": 0.0,
+    "emph": 3.5,
+    "stretch": 1.15,
+    "tilt": -0.5,
+    "end": -1.5,
+    "jit": 0.4,
+    "gain": 0.0,
+    "ewords": 2.0
+   }
+  },
+  {
+   "id": "L07",
+   "who": "pip",
+   "text": "Done? I thought the job was to keep going!",
+   "emph": [
+    0,
+    7,
+    8
+   ],
+   "rate": 0.98,
+   "mood": {
+    "exp": 2.0,
+    "shift": 1.5,
+    "emph": 4.5,
+    "stretch": 1.12,
+    "tilt": 0.5,
+    "end": 4.0,
+    "jit": 0.6,
+    "gain": 0.5,
+    "ewords": 2.5
+   }
+  },
+  {
+   "id": "L08",
+   "who": "noor",
+   "text": "Two: in a long history, old attempts get buried, so it tries them again.",
+   "emph": [
+    8,
+    13
+   ],
+   "mood": {
+    "exp": 1.6,
+    "shift": -0.5,
+    "emph": 3.0,
+    "stretch": 1.1,
+    "tilt": -1.0,
+    "end": -1.5,
+    "jit": 0.4,
+    "gain": -0.5,
+    "ewords": 1.5
+   }
+  },
+  {
+   "id": "L09",
+   "who": "pip",
+   "text": "Ooh! Fresh idea: check the config file!",
+   "emph": [
+    5
+   ],
+   "rate": 1.06,
+   "mood": {
+    "exp": 2.1,
+    "shift": 3.0,
+    "emph": 4.5,
+    "stretch": 1.1,
+    "tilt": 1.0,
+    "end": -1.5,
+    "jit": 0.8,
+    "gain": 2.0,
+    "ewords": 3.0
+   }
+  },
+  {
+   "id": "L10",
+   "who": "noor",
+   "text": "Fix one: a stop condition. Tests pass? Return the answer.",
+   "emph": [
+    3,
+    4,
+    7
+   ],
+   "pauseBefore": 0.25,
+   "mood": {
+    "exp": 1.6,
+    "shift": 0.0,
+    "emph": 3.5,
+    "stretch": 1.1,
+    "tilt": -0.5,
+    "end": -3.0,
+    "jit": 0.3,
+    "gain": 0.5,
+    "ewords": 2.5
+   }
+  },
+  {
+   "id": "L11",
+   "who": "noor",
+   "text": "Fix two: a step budget. Twenty-five steps max, then report back.",
+   "emph": [
+    3,
+    4,
+    5
+   ],
+   "mood": {
+    "exp": 1.6,
+    "shift": 0.0,
+    "emph": 3.5,
+    "stretch": 1.1,
+    "tilt": -0.5,
+    "end": -3.0,
+    "jit": 0.3,
+    "gain": 0.5,
+    "ewords": 2.5
+   }
+  },
+  {
+   "id": "L12",
+   "who": "pip",
+   "text": "Out of steps. Here's what worked, and where I'm stuck.",
+   "emph": [
+    9
+   ],
+   "rate": 0.95,
+   "mood": {
+    "exp": 1.6,
+    "shift": -1.5,
+    "emph": 2.5,
+    "stretch": 1.2,
+    "tilt": -1.5,
+    "end": -2.0,
+    "jit": 0.4,
+    "gain": -1.0,
+    "ewords": 1.0
+   }
+  },
+  {
+   "id": "L13",
+   "who": "noor",
+   "text": "Fix three: progress notes. A short file it rewrites every step.",
+   "emph": [
+    2,
+    3,
+    9
+   ],
+   "mood": {
+    "exp": 1.6,
+    "shift": 0.5,
+    "emph": 3.0,
+    "stretch": 1.08,
+    "tilt": -0.5,
+    "end": -1.0,
+    "jit": 0.5,
+    "gain": 0.0,
+    "ewords": 2.0
+   }
+  },
+  {
+   "id": "L14",
+   "who": "pip",
+   "text": "Config check failed twice. Skip it. Next: the error log.",
+   "emph": [
+    4,
+    8,
+    9
+   ],
+   "rate": 1.05,
+   "mood": {
+    "exp": 1.6,
+    "shift": 0.5,
+    "emph": 3.5,
+    "stretch": 1.05,
+    "tilt": -0.5,
+    "end": -2.0,
+    "jit": 0.4,
+    "gain": 0.5,
+    "ewords": 2.0
+   }
+  },
+  {
+   "id": "L15",
+   "who": "noor",
+   "text": "Stop condition. Step budget. Progress notes. No more laps.",
+   "emph": [
+    0,
+    2,
+    4,
+    8
+   ],
+   "rate": 0.97,
+   "pauseBefore": 0.25,
+   "mood": {
+    "exp": 1.8,
+    "shift": 1.0,
+    "emph": 4.0,
+    "stretch": 1.18,
+    "tilt": 0.5,
+    "end": -4.0,
+    "jit": 0.4,
+    "gain": 1.5,
+    "ewords": 3.0
+   }
+  },
+  {
+   "id": "L16",
+   "who": "pip",
+   "text": "Done. And this time, I know it.",
+   "emph": [
+    5
+   ],
+   "rate": 0.92,
+   "mood": {
+    "exp": 1.8,
+    "shift": 0.0,
+    "emph": 3.0,
+    "stretch": 1.25,
+    "tilt": -0.5,
+    "end": -3.0,
+    "jit": 0.5,
+    "gain": -0.5,
+    "ewords": 2.0
+   }
+  }
+ ],
+ "music": {
+  "lift": "L10",
+  "impact": "L15",
+  "lpFrom": "L05",
+  "lpTo": "L09.end"
+ },
+ "set": {
+  "chalk": "tried: config",
+  "monitorActions": [
+   "read config.yaml",
+   "run tests",
+   "check config",
+   "read config.yaml"
+  ]
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "cam": "NOOR_CU",
+   "at": 0,
+   "move": "push",
+   "amount": 0.06
+  },
+  {
+   "id": "S02",
+   "cam": "WIDE",
+   "at": "L01.6",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S03",
+   "cam": "PIP_CU",
+   "at": "L02",
+   "move": "track",
+   "amount": 0
+  },
+  {
+   "id": "S04",
+   "cam": "OTS_PIP",
+   "at": "L03",
+   "move": "static",
+   "amount": 0
+  },
+  {
+   "id": "S05",
+   "cam": "TOPDOWN",
+   "at": "L04",
+   "move": "roll",
+   "amount": 12,
+   "whoosh": true
+  },
+  {
+   "id": "S06",
+   "cam": "DOLLY",
+   "at": "L04.9",
+   "move": "track",
+   "amount": 0
+  },
+  {
+   "id": "S07",
+   "cam": "STOVE",
+   "at": "L05",
+   "move": "push",
+   "amount": 0.08
+  },
+  {
+   "id": "S08",
+   "cam": "PIP_CU",
+   "at": "L05.7",
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "id": "S09",
+   "cam": "NOOR_ECU",
+   "at": "L05.11",
+   "move": "push",
+   "amount": 0.08
+  },
+  {
+   "id": "S10",
+   "cam": "WIDE",
+   "at": "L06",
+   "move": "push",
+   "amount": 0.1,
+   "whoosh": true
+  },
+  {
+   "id": "S11",
+   "cam": "PIP_CU",
+   "at": "L07",
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "id": "S12",
+   "cam": "TOPDOWN",
+   "at": "L08",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S13",
+   "cam": "DOLLY",
+   "at": "L08.9",
+   "move": "track",
+   "amount": 0
+  },
+  {
+   "id": "S14",
+   "cam": "PIP_CU",
+   "at": "L09",
+   "move": "push",
+   "amount": 0.1
+  },
+  {
+   "id": "S15",
+   "cam": "NOOR_CU",
+   "at": "L10",
+   "move": "push",
+   "amount": 0.07,
+   "whoosh": true
+  },
+  {
+   "id": "S16",
+   "cam": "GATE",
+   "at": "L10.5",
+   "move": "push",
+   "amount": 0.05
+  },
+  {
+   "id": "S17",
+   "cam": "TICKET",
+   "at": "L11",
+   "move": "push",
+   "amount": 0.04
+  },
+  {
+   "id": "S18",
+   "cam": "WIDE",
+   "at": "L11.8",
+   "move": "drift",
+   "amount": 0.05
+  },
+  {
+   "id": "S19",
+   "cam": "OTS_NOOR",
+   "at": "L12",
+   "move": "drift",
+   "amount": 0.04
+  },
+  {
+   "id": "S20",
+   "cam": "NOOR_CU",
+   "at": "L13",
+   "move": "push",
+   "amount": 0.06,
+   "whoosh": true
+  },
+  {
+   "id": "S21",
+   "cam": "NOTES",
+   "at": "L13.4",
+   "move": "push",
+   "amount": 0.08
+  },
+  {
+   "id": "S22",
+   "cam": "PIP_CU",
+   "at": "L14",
+   "move": "push",
+   "amount": 0.04
+  },
+  {
+   "id": "S23",
+   "cam": "TOPDOWN",
+   "at": "L14.6",
+   "move": "static",
+   "amount": 0
+  },
+  {
+   "id": "S24",
+   "cam": "WIDE",
+   "at": "L15",
+   "move": "crane",
+   "amount": 1,
+   "whoosh": true
+  },
+  {
+   "id": "S25",
+   "cam": "TWO_SHOT",
+   "at": "L16",
+   "move": "push",
+   "amount": 0.05
+  }
+ ],
+ "overlays": [
+  {
+   "id": "O01",
+   "type": "title",
+   "from": 0,
+   "to": "L02",
+   "props": {
+    "lines": [
+     "Why Your AI Agent",
+     "Runs In Circles"
+    ]
+   },
+   "beats": []
+  },
+  {
+   "id": "O02",
+   "type": "chip",
+   "from": "L01.8",
+   "to": "L02",
+   "props": {
+    "text": "40 min",
+    "icon": "clock"
+   },
+   "beats": []
+  },
+  {
+   "id": "O03",
+   "type": "counter",
+   "from": "L02",
+   "to": "L04",
+   "props": {
+    "label": "config checks",
+    "from": 7,
+    "to": 9
+   },
+   "beats": [
+    {
+     "at": "L02.6",
+     "do": "set",
+     "target": 8
+    },
+    {
+     "at": "L03.2",
+     "do": "set",
+     "target": 9
+    }
+   ]
+  },
+  {
+   "id": "O04",
+   "type": "loopDiagram",
+   "from": "L04",
+   "to": "L05",
+   "props": {
+    "nodes": [
+     "think",
+     "call a tool",
+     "read the result",
+     "repeat"
+    ],
+    "words": [
+     "THINK",
+     "TOOL",
+     "READ",
+     "REPEAT"
+    ]
+   },
+   "beats": [
+    {
+     "at": "L04.5",
+     "do": "highlight",
+     "target": 0
+    },
+    {
+     "at": "L04.6",
+     "do": "highlight",
+     "target": 1
+    },
+    {
+     "at": "L04.9",
+     "do": "highlight",
+     "target": 2
+    },
+    {
+     "at": "L04.12",
+     "do": "highlight",
+     "target": 3
+    }
+   ]
+  },
+  {
+   "id": "O05",
+   "type": "barChart",
+   "from": "L05",
+   "to": "L05.end",
+   "props": {
+    "title": "tokens per step",
+    "label": "each step re-sends everything before it"
+   },
+   "beats": [
+    {
+     "at": "L05.10",
+     "do": "showLabel"
+    }
+   ]
+  },
+  {
+   "id": "O06",
+   "type": "reasonCard",
+   "from": "L06",
+   "to": "L07",
+   "props": {
+    "items": [
+     "No definition of done",
+     "Old attempts get buried"
+    ]
+   },
+   "beats": [
+    {
+     "at": "L06.7",
+     "do": "reveal",
+     "target": 0
+    }
+   ]
+  },
+  {
+   "id": "O06b",
+   "type": "reasonCard",
+   "from": "L08",
+   "to": "L09",
+   "props": {
+    "items": [
+     "No definition of done",
+     "Old attempts get buried"
+    ]
+   },
+   "beats": [
+    {
+     "at": "L08",
+     "do": "reveal",
+     "target": 0
+    },
+    {
+     "at": "L08.8",
+     "do": "reveal",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "O07",
+   "type": "chip",
+   "from": "L09.3",
+   "to": "L10",
+   "props": {
+    "text": "attempt #10 (same one)",
+    "icon": "repeat"
+   },
+   "beats": []
+  },
+  {
+   "id": "O08",
+   "type": "fixCard",
+   "from": "L10",
+   "to": "L10.5",
+   "props": {
+    "num": 1,
+    "title": "STOP CONDITION",
+    "code": "",
+    "extra": "none",
+    "notes": []
+   },
+   "beats": []
+  },
+  {
+   "id": "O08b",
+   "type": "fixCard",
+   "from": "L10.5",
+   "to": "L11",
+   "props": {
+    "num": 1,
+    "title": "STOP CONDITION",
+    "code": "if tests_pass():\n    return answer",
+    "extra": "none",
+    "notes": []
+   },
+   "beats": []
+  },
+  {
+   "id": "O09",
+   "type": "fixCard",
+   "from": "L11",
+   "to": "L12",
+   "props": {
+    "num": 2,
+    "title": "STEP BUDGET",
+    "code": "max_steps = 25",
+    "extra": "tickets",
+    "notes": []
+   },
+   "beats": []
+  },
+  {
+   "id": "O10",
+   "type": "reportCard",
+   "from": "L12.3",
+   "to": "L13",
+   "props": {
+    "rows": [
+     "Done: read files, ran tests",
+     "Stuck: 1 failing test (login)"
+    ]
+   },
+   "beats": []
+  },
+  {
+   "id": "O11",
+   "type": "fixCard",
+   "from": "L13",
+   "to": "L15",
+   "props": {
+    "num": 3,
+    "title": "PROGRESS NOTES",
+    "code": "",
+    "extra": "notes",
+    "notes": [
+     "GOAL: fix failing login test",
+     "TRIED: config check → failed x2",
+     "RESULT: config is fine",
+     "NEXT: read the error log"
+    ]
+   },
+   "beats": [
+    {
+     "at": "L14.4",
+     "do": "strike",
+     "target": 1
+    },
+    {
+     "at": "L14.6",
+     "do": "highlight",
+     "target": 3
+    }
+   ]
+  },
+  {
+   "id": "O12",
+   "type": "recapCard",
+   "from": "L15",
+   "to": "L16",
+   "props": {
+    "rows": [
+     "Stop condition",
+     "Step budget",
+     "Progress notes"
+    ],
+    "stamp": "No more laps"
+   },
+   "beats": [
+    {
+     "at": "L15.0",
+     "do": "tick",
+     "target": 0
+    },
+    {
+     "at": "L15.2",
+     "do": "tick",
+     "target": 1
+    },
+    {
+     "at": "L15.4",
+     "do": "tick",
+     "target": 2
+    },
+    {
+     "at": "L15.6",
+     "do": "stamp"
+    }
+   ]
+  }
+ ],
+ "acting": [
+  {
+   "who": "noor",
+   "at": 0,
+   "expr": "exasperated",
+   "gesture": "typing",
+   "look": "monitor",
+   "seated": 1,
+   "holding": "none"
+  },
+  {
+   "who": "pip",
+   "at": 0,
+   "expr": "focused",
+   "gesture": "idle",
+   "look": "other",
+   "holding": "none"
+  },
+  {
+   "who": "noor",
+   "at": "L01.4",
+   "gesture": "pointScreen"
+  },
+  {
+   "who": "noor",
+   "at": "L01.8",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L02",
+   "expr": "eager",
+   "gesture": "palmUp"
+  },
+  {
+   "who": "noor",
+   "at": "L03",
+   "expr": "deadpan",
+   "gesture": "palmUp",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L03",
+   "gesture": "idle"
+  },
+  {
+   "who": "pip",
+   "at": "L03.end",
+   "expr": "dizzy"
+  },
+  {
+   "who": "pip",
+   "at": "L03.end+0.8",
+   "expr": "sheepish"
+  },
+  {
+   "who": "noor",
+   "at": "L04",
+   "expr": "explaining",
+   "gesture": "idle",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L04.5",
+   "expr": "happy"
+  },
+  {
+   "who": "noor",
+   "at": "L04.4",
+   "gesture": "twirl"
+  },
+  {
+   "who": "noor",
+   "at": "L05",
+   "gesture": "idle"
+  },
+  {
+   "who": "noor",
+   "at": "L05.11",
+   "expr": "wince"
+  },
+  {
+   "who": "noor",
+   "at": "L06",
+   "expr": "explaining",
+   "gesture": "countTwo",
+   "look": "other",
+   "seated": 0
+  },
+  {
+   "who": "pip",
+   "at": "L06",
+   "expr": "focused",
+   "gesture": "idle"
+  },
+  {
+   "who": "noor",
+   "at": "L06.7",
+   "gesture": "palmUp"
+  },
+  {
+   "who": "pip",
+   "at": "L07",
+   "expr": "shocked"
+  },
+  {
+   "who": "pip",
+   "at": "L07.7",
+   "expr": "proud",
+   "gesture": "armsUp"
+  },
+  {
+   "who": "noor",
+   "at": "L08",
+   "expr": "worried",
+   "gesture": "idle"
+  },
+  {
+   "who": "pip",
+   "at": "L08",
+   "expr": "focused",
+   "gesture": "idle"
+  },
+  {
+   "who": "noor",
+   "at": "L08.8",
+   "gesture": "facepalm"
+  },
+  {
+   "who": "pip",
+   "at": "L09",
+   "expr": "idea",
+   "gesture": "pointUp",
+   "look": "camera"
+  },
+  {
+   "who": "noor",
+   "at": "L10",
+   "expr": "determined",
+   "gesture": "countOne",
+   "look": "camera"
+  },
+  {
+   "who": "pip",
+   "at": "L10",
+   "gesture": "idle",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L10.7",
+   "expr": "happy"
+  },
+  {
+   "who": "noor",
+   "at": "L11",
+   "gesture": "countTwo",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L11",
+   "expr": "focused"
+  },
+  {
+   "who": "pip",
+   "at": "L12",
+   "expr": "sheepish",
+   "holding": "report"
+  },
+  {
+   "who": "pip",
+   "at": "L12.3",
+   "gesture": "handOver"
+  },
+  {
+   "who": "noor",
+   "at": "L12.3",
+   "expr": "delighted",
+   "gesture": "takeCard"
+  },
+  {
+   "who": "pip",
+   "at": "L12.4",
+   "expr": "proud",
+   "holding": "none"
+  },
+  {
+   "who": "noor",
+   "at": "L12.4",
+   "holding": "report"
+  },
+  {
+   "who": "noor",
+   "at": "L13",
+   "expr": "explaining",
+   "gesture": "countThree",
+   "holding": "clipboard"
+  },
+  {
+   "who": "pip",
+   "at": "L13",
+   "gesture": "idle",
+   "expr": "focused"
+  },
+  {
+   "who": "noor",
+   "at": "L13.6",
+   "gesture": "handOver"
+  },
+  {
+   "who": "noor",
+   "at": "L13.7",
+   "holding": "none"
+  },
+  {
+   "who": "pip",
+   "at": "L13.7",
+   "holding": "clipboard"
+  },
+  {
+   "who": "noor",
+   "at": "L14",
+   "gesture": "idle"
+  },
+  {
+   "who": "pip",
+   "at": "L14",
+   "expr": "focused",
+   "gesture": "read"
+  },
+  {
+   "who": "pip",
+   "at": "L14.4",
+   "gesture": "nod"
+  },
+  {
+   "who": "pip",
+   "at": "L14.6",
+   "expr": "happy",
+   "gesture": "idle"
+  },
+  {
+   "who": "noor",
+   "at": "L15",
+   "expr": "delighted",
+   "look": "camera"
+  },
+  {
+   "who": "noor",
+   "at": "L15.6",
+   "gesture": "fistPump"
+  },
+  {
+   "who": "pip",
+   "at": "L16",
+   "expr": "relieved",
+   "gesture": "ringBell",
+   "holding": "none"
+  },
+  {
+   "who": "noor",
+   "at": "L16",
+   "expr": "delighted",
+   "gesture": "idle",
+   "look": "other"
+  },
+  {
+   "who": "pip",
+   "at": "L16.5",
+   "gesture": "highFive"
+  },
+  {
+   "who": "noor",
+   "at": "L16.5",
+   "gesture": "highFive"
+  }
+ ],
+ "pathStart": "loop:6",
+ "path": [
+  {
+   "type": "loop",
+   "from": 0,
+   "to": "L03",
+   "laps": [
+    6.0,
+    8.2
+   ]
+  },
+  {
+   "type": "hold",
+   "from": "L03",
+   "to": "L04",
+   "face": "noor"
+  },
+  {
+   "type": "loop",
+   "from": "L04",
+   "to": "L06",
+   "laps": [
+    8.2,
+    12.1
+   ]
+  },
+  {
+   "type": "hold",
+   "from": "L06",
+   "to": "L08",
+   "face": "noor"
+  },
+  {
+   "type": "loop",
+   "from": "L08",
+   "to": "L09",
+   "laps": [
+    12.1,
+    15.0
+   ]
+  },
+  {
+   "type": "hold",
+   "from": "L09",
+   "to": "L10.5",
+   "face": "camera"
+  },
+  {
+   "type": "loop",
+   "from": "L10.5",
+   "to": "L10.7",
+   "laps": [
+    15.0,
+    16.0
+   ]
+  },
+  {
+   "type": "move",
+   "from": "L10.7",
+   "to": "L10.end",
+   "a": "loop:16",
+   "b": "desk"
+  },
+  {
+   "type": "hold",
+   "from": "L10.end",
+   "to": "L11",
+   "face": "noor"
+  },
+  {
+   "type": "move",
+   "from": "L11",
+   "to": "L11.3",
+   "a": "desk",
+   "b": "loop:16"
+  },
+  {
+   "type": "loop",
+   "from": "L11.3",
+   "to": "L11.8",
+   "laps": [
+    16.0,
+    19.0
+   ]
+  },
+  {
+   "type": "move",
+   "from": "L11.8",
+   "to": "L12",
+   "a": "loop:19",
+   "b": "desk"
+  },
+  {
+   "type": "hold",
+   "from": "L12",
+   "to": "L14.6",
+   "face": "noor"
+  },
+  {
+   "type": "move",
+   "from": "L14.6",
+   "to": "L15",
+   "a": "desk",
+   "b": "shelf"
+  },
+  {
+   "type": "hold",
+   "from": "L15",
+   "to": "L15.2",
+   "face": [
+    2.4,
+    0.9
+   ]
+  },
+  {
+   "type": "move",
+   "from": "L15.2",
+   "to": "L16",
+   "a": "shelf",
+   "b": "desk"
+  },
+  {
+   "type": "hold",
+   "from": "L16",
+   "to": "END",
+   "face": "noor"
+  }
+ ],
+ "events": {
+  "coins": {
+   "from": "L04",
+   "to": "L09.end",
+   "max": 12
+  },
+  "tickets": {
+   "from": "L11.5",
+   "to": "L11.8",
+   "count": 25
+  },
+  "gate": {
+   "show": "L10.5",
+   "red": "L10.5",
+   "green": "L10.7"
+  },
+  "stoveDim": [
+   "L10.7",
+   "L10.end"
+  ],
+  "chalkScuff": [
+   "L08",
+   "L08.9"
+  ],
+  "notesType": {
+   "from": "L13.4",
+   "to": "L13.end",
+   "lines": 4
+  },
+  "monitorDone": "L15.6",
+  "bell": "L16.0",
+  "riser": "L15.0",
+  "cardFeeds": [
+   12.74,
+   13.5,
+   14.32,
+   15.24,
+   15.84
+  ],
+  "coinMute": [
+   11.7,
+   16.3
+  ],
+  "typingUntil": "L01.4"
+ }
+}

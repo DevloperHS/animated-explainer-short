@@ -45,8 +45,9 @@ def render(timing, edl):
     rng = np.random.default_rng(1207)
     D = timing['duration']; N = int(round(D * SR))
     L = {l['id']: l for l in timing['lines']}
-    lift, impact = L['L10']['start'], L['L15']['start']
-    bar = (impact - lift) / 8          # both L10 and L15 on bar lines (~99 bpm)
+    mu = edl['music']                  # from topic.json: key-change "lift", riser/impact, optional low-pass dip
+    lift, impact = mu['lift'], mu['impact']
+    bar = (impact - lift) / 8          # lift and impact both on bar lines (sample film: ~99 bpm)
     beat = bar / 4
     out = np.zeros((N, 2)); drums = np.zeros((N, 2))
     # (root midi for bass, chord tones)
@@ -104,9 +105,12 @@ def render(timing, edl):
     add(out, kick(), final_t, 0.45)
     for j, m in enumerate([65, 69, 72, 77, 81]):
         add(out, marimba(m, min(1.6, fd - j*0.05)), final_t + j*0.045, 0.22, -0.3 + 0.15*j)
-    # low-pass closes L05 -> L09, reopens on the lift
-    ts = [0, L['L05']['start'], L['L09']['end'], lift - 0.08, lift, D]
-    fs = [14000, 14000, 550, 550, 14000, 14000]
+    # low-pass closes over the "problem" section, reopens on the lift (skipped when the topic gives no dip)
+    if mu.get('lpFrom') is not None:
+        ts = [0, mu['lpFrom'], mu['lpTo'], lift - 0.08, lift, D]
+        fs = [14000, 14000, 550, 550, 14000, 14000]
+    else:
+        ts, fs = [0, D], [14000, 14000]
     zi = np.zeros((2, 2, 2))  # sections, state, channels
     for i in range(0, N, 480):
         fc = np.exp(np.interp(i/SR, ts, np.log(fs)))

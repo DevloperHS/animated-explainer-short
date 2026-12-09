@@ -6,29 +6,37 @@ from parselmouth.praat import call
 
 RANGE = {'noor': (110, 520), 'pip': (70, 330)}
 
+# Mood presets. A line's "mood" in topic.json is a preset name, or {"preset": name, <overrides>}, or a full dict.
+MOODS = {
+ 'neutral':    dict(exp=1.6, shift=+0.0, emph=3.0, stretch=1.10, tilt=-0.5, end=-1.5, jit=.4, gain=+0.0, ewords=2.0),
+ 'question':   dict(exp=1.9, shift=+0.5, emph=4.0, stretch=1.18, tilt=-1.0, end=+3.5, jit=.5, gain=+1.0, ewords=2.5),  # exasperated / curious
+ 'chirpy':     dict(exp=1.9, shift=+2.5, emph=3.5, stretch=1.10, tilt=+0.5, end=+1.0, jit=.7, gain=+1.5, ewords=2.0),
+ 'deadpan':    dict(exp=1.5, shift=-1.5, emph=2.5, stretch=1.30, tilt=-2.5, end=-3.5, jit=.2, gain=-1.5, ewords=1.5),
+ 'warm':       dict(exp=1.7, shift=+0.5, emph=3.0, stretch=1.08, tilt=-0.5, end=-1.0, jit=.5, gain=+0.0, ewords=2.0),  # teacher
+ 'ominous':    dict(exp=1.7, shift=-0.5, emph=3.5, stretch=1.12, tilt=-1.5, end=-2.0, jit=.4, gain=+0.0, ewords=2.0),
+ 'confused':   dict(exp=2.0, shift=+1.5, emph=4.5, stretch=1.12, tilt=+0.5, end=+4.0, jit=.6, gain=+0.5, ewords=2.5),
+ 'delighted':  dict(exp=2.1, shift=+3.0, emph=4.5, stretch=1.10, tilt=+1.0, end=-1.5, jit=.8, gain=+2.0, ewords=3.0),
+ 'decisive':   dict(exp=1.6, shift=+0.0, emph=3.5, stretch=1.10, tilt=-0.5, end=-3.0, jit=.3, gain=+0.5, ewords=2.5),
+ 'sheepish':   dict(exp=1.6, shift=-1.5, emph=2.5, stretch=1.20, tilt=-1.5, end=-2.0, jit=.4, gain=-1.0, ewords=1.0),
+ 'brisk':      dict(exp=1.6, shift=+0.5, emph=3.5, stretch=1.05, tilt=-0.5, end=-2.0, jit=.4, gain=+0.5, ewords=2.0),
+ 'triumphant': dict(exp=1.8, shift=+1.0, emph=4.0, stretch=1.18, tilt=+0.5, end=-4.0, jit=.4, gain=+1.5, ewords=3.0),
+ 'quiet_joy':  dict(exp=1.8, shift=+0.0, emph=3.0, stretch=1.25, tilt=-0.5, end=-3.0, jit=.5, gain=-0.5, ewords=2.0),
+}
 # exp   : pitch-range expansion about the line's median (1 = untouched)
 # shift : whole-line shift, semitones
 # emph  : extra semitones on emphasised words (peak) ; stretch: duration ratio on them
 # tilt  : semitone change from start -> end of line (pre-end), end: extra change over last 30% (rise +, fall -)
 # jit   : slow wobble depth in semitones (liveliness) ; gain: dB ; ewords: dB boost on emphasised words
-SPEC = {
- 'L01': dict(exp=1.9, shift=+0.5, emph=4.0, stretch=1.18, tilt=-1.0, end=+3.5, jit=.5, gain=+1.0, ewords=2.5),   # exasperated question
- 'L02': dict(exp=1.9, shift=+2.5, emph=3.5, stretch=1.10, tilt=+0.5, end=+1.0, jit=.7, gain=+1.5, ewords=2.0),   # chirpy
- 'L03': dict(exp=1.5, shift=-1.5, emph=2.5, stretch=1.30, tilt=-2.5, end=-3.5, jit=.2, gain=-1.5, ewords=1.5),   # deadpan, dry
- 'L04': dict(exp=1.7, shift=+0.5, emph=3.0, stretch=1.08, tilt=-0.5, end=-1.0, jit=.5, gain=0.0, ewords=2.0),    # warm teacher
- 'L05': dict(exp=1.7, shift=-0.5, emph=3.5, stretch=1.12, tilt=-1.5, end=-2.0, jit=.4, gain=0.0, ewords=2.0),    # ominous build
- 'L06': dict(exp=1.6, shift=+0.0, emph=3.5, stretch=1.15, tilt=-0.5, end=-1.5, jit=.4, gain=0.0, ewords=2.0),
- 'L07': dict(exp=2.0, shift=+1.5, emph=4.5, stretch=1.12, tilt=+0.5, end=+4.0, jit=.6, gain=+0.5, ewords=2.5),   # innocent confusion
- 'L08': dict(exp=1.6, shift=-0.5, emph=3.0, stretch=1.10, tilt=-1.0, end=-1.5, jit=.4, gain=-0.5, ewords=1.5),
- 'L09': dict(exp=2.1, shift=+3.0, emph=4.5, stretch=1.10, tilt=+1.0, end=-1.5, jit=.8, gain=+2.0, ewords=3.0),   # delighted
- 'L10': dict(exp=1.6, shift=+0.0, emph=3.5, stretch=1.10, tilt=-0.5, end=-3.0, jit=.3, gain=+0.5, ewords=2.5),   # decisive
- 'L11': dict(exp=1.6, shift=+0.0, emph=3.5, stretch=1.10, tilt=-0.5, end=-3.0, jit=.3, gain=+0.5, ewords=2.5),
- 'L12': dict(exp=1.6, shift=-1.5, emph=2.5, stretch=1.20, tilt=-1.5, end=-2.0, jit=.4, gain=-1.0, ewords=1.0),   # sheepish
- 'L13': dict(exp=1.6, shift=+0.5, emph=3.0, stretch=1.08, tilt=-0.5, end=-1.0, jit=.5, gain=0.0, ewords=2.0),
- 'L14': dict(exp=1.6, shift=+0.5, emph=3.5, stretch=1.05, tilt=-0.5, end=-2.0, jit=.4, gain=+0.5, ewords=2.0),   # brisk, focused
- 'L15': dict(exp=1.8, shift=+1.0, emph=4.0, stretch=1.18, tilt=+0.5, end=-4.0, jit=.4, gain=+1.5, ewords=3.0),   # triumphant cadence
- 'L16': dict(exp=1.8, shift=+0.0, emph=3.0, stretch=1.25, tilt=-0.5, end=-3.0, jit=.5, gain=-0.5, ewords=2.0),   # quiet proud joy
-}
+
+def mood(m):
+    """Resolve a topic.json mood (None | preset name | {"preset":..., overrides} | full dict) to a spec dict."""
+    if m is None: return dict(MOODS['neutral'])
+    if isinstance(m, str): return dict(MOODS[m])
+    base = dict(MOODS[m['preset']]) if 'preset' in m else {}
+    base.update({k: v for k, v in m.items() if k != 'preset'})
+    missing = set(MOODS['neutral']) - set(base)
+    if missing: base = {**MOODS['neutral'], **base}
+    return base
 
 def _pts(tier):
     n = call(tier, 'Get number of points')

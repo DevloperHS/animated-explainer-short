@@ -307,5 +307,5 @@ export function createDirector(FILM) {
     return { t, shot, noor, pip, set };
   }
 
-  return { shotAt, state, pipBase, coins, line, word, S, events: ev, FLIGHT };
+  return { profile: edl.profile, shotAt, state, pipBase, coins, line, word, S, events: ev, FLIGHT };
 }

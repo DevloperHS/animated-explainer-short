@@ -59,19 +59,20 @@ def render(timing, edl):
         if s['whoosh']: put(1, s['start'] - 0.22, whoosh(rng))
     for a in edl['acting']:
         if a.get('gesture') == 'highFive' and a['who'] == 'pip': put(1, a['t'] + 0.3, clap(rng))
-    for land in (12.74, 13.50, 14.32, 15.24, 15.84):  # card stacks hitting the stove (director.js)
+    for land in ev.get('cardFeeds', []):  # card stacks hitting the stove (sample film only)
         put(2, land, whoomp(rng), 0.35, 0.35)
     tk = ev['tickets']
-    put(2, tk[0]['t'], tear(rng, tk[-1]['t'] - tk[0]['t'] + 0.08))
-    put(2, ev['gate']['green'], bell(1175, 0.6)*0.55, 0.2, 0.35)
+    if tk: put(2, tk[0]['t'], tear(rng, tk[-1]['t'] - tk[0]['t'] + 0.08))
+    if ev['gate']['green'] < timing['duration']: put(2, ev['gate']['green'], bell(1175, 0.6)*0.55, 0.2, 0.35)
     for o in edl['overlays']:
         if o['start'] > 0.05: put(3, o['start'], pop())
         for b in o.get('beats', []):
             if b['t'] - o['start'] > 0.1: put(4, b['t'], pop()*0.65)
-    for c in [c for c in ev['coins'] if not 11.7 < c["land"] < 16.3]:
+    mute = ev.get('coinMute') or [1e9, 1e9]
+    for c in [c for c in ev['coins'] if not mute[0] < c["land"] < mute[1]]:
         put(5, c['land'], clink(rng), 0.2 + 0.4*rng.random(), 0.12)
     # typing at the start, until she points
-    stop = next(a['t'] for a in edl['acting'] if a.get('gesture') == 'pointScreen')
+    stop = ev.get('typingUntil') or 0
     t = 0.05
     while t < stop:
         put(6, t, key(rng), -0.4); t += 0.09 + 0.08*rng.random()

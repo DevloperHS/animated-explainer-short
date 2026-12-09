@@ -72,13 +72,13 @@
     },
 
     loopDiagram: function (o, root) {
-      var c = card(root, "ov-loop", "AGENT LOOP");
+      var c = card(root, "ov-loop", o.props.pill || "AGENT LOOP");
       c.insertAdjacentHTML("afterbegin",
         '<svg viewBox="0 0 620 240" fill="none" stroke="' + INK + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M281 70H335M322 57l15 13-15 13"/><path d="M468 113V144M456 133l12 13 12-13"/>' +
         '<path d="M339 188H285M298 175l-15 13 15 13"/><path d="M152 145V114M140 125l12-13 12 13"/></svg>');
       var pos = [[31, 33], [347, 33], [347, 151], [31, 151]];
-      var words = ["THINK", "TOOL", "READ", "REPEAT"];
+      var words = o.props.words || o.props.nodes.map(function (s) { return String(s).toUpperCase(); });
       var nodes = o.props.nodes.map(function (s, i) {
         var n = el("div", "ov-node", c, words[i] || s);
         n.style.left = pos[i][0] + "px"; n.style.top = pos[i][1] + "px";
@@ -128,9 +128,9 @@
     },
 
     reasonCard: function (o, root) {
-      var c = card(root, "ov-reason", "WHY IT CIRCLES");
+      var c = card(root, "ov-reason", o.props.pill || "WHY IT CIRCLES");
       /* headline holds the card until the first reason lands: no empty rows */
-      var lead = el("div", "ov-lead", c, "2 REASONS");
+      var lead = el("div", "ov-lead", c, o.props.lead || "2 REASONS");
       var rows = o.props.items.map(function (s, i) {
         var r = el("div", "ov-row", c);
         el("span", "ov-badge", r, i + 1);
@@ -153,7 +153,7 @@
 
     fixCard: function (o, root, FILM) {
       var p = o.props;
-      var c = card(root, "ov-fixcard", "FIX " + p.num, true);
+      var c = card(root, "ov-fixcard", (p.pill || "FIX") + " " + p.num, true);
       el("div", "ov-head", c, p.title);
       var head = c.querySelector(".ov-head"), pill = c.querySelector(".ov-pill");
       if (p.code) el("div", "ov-code", c, p.code);
@@ -189,7 +189,7 @@
           var open = t >= types[0].t;
           head.style.display = open ? "none" : "block";
           box.style.display = open ? "block" : "none";
-          pill.textContent = open ? "FIX 3: NOTES" : "FIX 3";
+          pill.textContent = open ? (p.pill || "FIX") + " " + p.num + ": NOTES" : (p.pill || "FIX") + " " + p.num;
           lines.forEach(function (l, i) {
             var ty = types[i].t;
             var next = types[i + 1] ? types[i + 1].t : ty + 0.5;
@@ -210,7 +210,7 @@
     },
 
     reportCard: function (o, root) {
-      var c = card(root, "ov-report", "STEP REPORT", true);
+      var c = card(root, "ov-report", o.props.pill || "STEP REPORT", true);
       var rows = o.props.rows.map(function (s, i) {
         var r = el("div", "ov-row", c);
         r.innerHTML = /^stuck/i.test(s) ? ICONS.stuck : ICONS.ok;
@@ -265,7 +265,7 @@
       edl.shots.forEach(function (s) {
         if (s.cam === "NOOR_ECU" && o.start < s.start && o.end > s.start) o.end = s.start;
         /* pip drives up the frame in the straight-line top-down: clear the notes before it gets there */
-        if (s.id === "S23" && o.props.extra === "notes") o.end = Math.min(o.end, s.start + 0.9);
+        if (edl.profile === "agent-loops" && s.id === "S23" && o.props.extra === "notes") o.end = Math.min(o.end, s.start + 0.9);
       });
     });
 

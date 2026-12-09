@@ -56,17 +56,24 @@ The sample film is *"Why your AI agent runs in circles"*, all original.
 
 ```mermaid
 flowchart LR
-    A["📝 Script"] --> B["🎙️ Voices"] --> C["👄 Lip sync<br/>+ timings"] --> D["🎵 Mix"] --> E["🎬 Render MP4"]
+    A["📝 topic.json<br/>script, shots, cards"] --> B["🎙️ Voices"] --> C["👄 Lip sync<br/>+ timings"] --> D["🎵 Mix"] --> E["🎬 Render MP4"]
 ```
 
-Audio comes first. Cuts, cards and sound effects are anchored to the spoken timings, then HyperFrames renders the Three.js scene to video.
+One file, `topics/<slug>/topic.json`, describes a whole film. Audio comes first; cuts, cards and sound effects are anchored to the spoken timings (`"L10.5"` = word 5 of line 10), then HyperFrames renders the Three.js scene to video.
+
+Two topics ship with the repo:
+
+| Topic | Profile | Use it for |
+|:---|:---|:---|
+| [`topics/dns`](topics/dns/topic.json) | `generic` | **The template.** Copy it for a new film. |
+| [`topics/agent-loops`](topics/agent-loops/topic.json) | `agent-loops` | The original sample, with hand-fitted props (coins, tickets, gate). |
 
 > [!NOTE]
-> Without a GPU a render takes **25-35 minutes** (~0.8 s per frame). Claude runs it in the background.
+> Render speed depends on your machine: ~1.5 min for a 53 s film with a GPU, ~25-35 min with software WebGL (~0.8 s per frame).
 
 ## 🧰 Requirements
 
-Python 3.10+, Node.js 20+, ffmpeg, and Chrome. Claude installs the rest; the details are in the manual section below.
+Python 3.10+, Node.js 20+, ffmpeg, and Chrome. The skill installs the rest; the commands are below.
 
 <details>
 <summary><b>Run the pipeline by hand</b></summary>
@@ -77,27 +84,28 @@ From the repo root:
 
 ```bash
 pip install kokoro-onnx numpy scipy soundfile pocketsphinx praat-parselmouth pillow
-mkdir -p models tools/rhubarb video/data video/assets/audio/lines video/assets/data
+mkdir -p models tools/rhubarb video/data video/assets/audio/lines video/assets/data out
 
 # Kokoro models (~340 MB)
 curl -L -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 curl -L -o models/voices-v1.0.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 ```
 
-Get [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync/releases) and put the executable at `tools/rhubarb/rhubarb` (on Windows, edit the path in `pipeline/lipsync.py`).
+Get [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync/releases) and copy the whole unzipped folder (executable and `res/`) into `tools/rhubarb/`. Linux, macOS and Windows (`rhubarb.exe`) are found automatically.
 
 ```bash
-python pipeline/tts.py          # voices + timing
-python pipeline/align.py        # word timings
-python pipeline/lipsync.py      # mouth shapes
-python pipeline/build_data.py   # shots, cards, film-data.js
-python pipeline/mix.py          # music + SFX + voice -> mix.wav
+T=topics/dns/topic.json
+python pipeline/tts.py $T          # voices + timing
+python pipeline/align.py $T        # word timings
+python pipeline/lipsync.py         # mouth shapes
+python pipeline/build_data.py $T   # shots, cards, film-data.js
+python pipeline/mix.py             # music + SFX + voice -> mix.wav
 
 cd video
-npm run dev      # live preview
-npm run check    # validate
-npm run render   # MP4 (25-35 min)
+npx --yes hyperframes@0.10.25 render --quality standard -o ../out/film.mp4
 ```
+
+Cheap preview of a few seconds: add `--start 10 --end 13 --quality draft`.
 
 </details>
 
@@ -106,16 +114,13 @@ npm run render   # MP4 (25-35 min)
 
 <br>
 
-The pipeline is wired to the sample film. To change it, edit:
+```bash
+cp -r topics/dns topics/my-topic    # then edit topics/my-topic/topic.json
+```
 
-| File | Change |
-|:---|:---|
-| `pipeline/tts.py` | `SCRIPT`, `VOICES` (keep total 57-61 s) |
-| `pipeline/emote.py` | `SPEC`: per-line mood |
-| `pipeline/build_data.py` | `SHOTS`, cards, acting, events |
-| `video/assets/js/` | set, characters, cameras, overlays |
+Edit the script, moods, shots, cards, acting and music anchors, then run the commands above with `T=topics/my-topic/topic.json`. Every field is documented in [`topics/SCHEMA.md`](topics/SCHEMA.md). The pipeline checks your numbers and tells you what to fix (script length, missing pronunciations, shot lengths, music timing).
 
-Or let the skill do it. See [`PLAN.md`](PLAN.md) for data contracts and [`skill/SKILL.md`](skill/SKILL.md) for the workflow.
+New topics use the `generic` profile: nine built-in camera angles, eight card types, the same two characters and set. New props (coins, gates, tickets) need scene code; see `director_generic.js`.
 
 </details>
 
@@ -123,11 +128,12 @@ Or let the skill do it. See [`PLAN.md`](PLAN.md) for data contracts and [`skill/
 
 ```text
 skill/      # the Claude skill (SKILL.md)
+topics/     # one topic.json per film (dns = template, agent-loops = sample) + SCHEMA.md
 pipeline/   # Python: tts, emote, align, lipsync, build_data, music, sfx, mix
 video/      # HyperFrames project + Three.js scene
-PLAN.md     # plan and data contracts for the sample film
+PLAN.md     # original plan for the agent-loops sample film
 ```
 
 ## ⚠️ Limits
 
-Slow CPU render. Synthetic voices. The quality check judges stills and loudness stats only; nobody has verified the audio by ear.
+Slow without a GPU. Synthetic voices. Generic topics have no custom props. The quality check judges stills and loudness stats only; nobody has verified the audio by ear.

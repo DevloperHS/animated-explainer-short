@@ -22,6 +22,7 @@ def forced(path, words):
     for i, w in enumerate(words):
         for t in tokens(w):
             if d.lookup_word(t) is None:
+                if t not in EXTRA: raise KeyError(f"no pronunciation for '{t}': add it under \"pronunciations\" in topic.json, e.g. \"{t}\": \"K AA N F IH G\"")
                 d.add_word(t, EXTRA[t], True)
             toks.append(t); owner.append(i)
     d.set_align_text(' '.join(toks))
@@ -42,7 +43,9 @@ def proportional(dur, words):
 
 def main():
     timing = json.loads((DATA/'timing.json').read_text())
-    script = {l['id']: l for l in json.loads((DATA/'script.json').read_text())['lines']}
+    sj = json.loads((DATA/'script.json').read_text())
+    EXTRA.update(sj.get('pronunciations', {}))
+    script = {l['id']: l for l in sj['lines']}
     for line in timing['lines']:
         words = line['text'].split()
         dur = line['end'] - line['start']

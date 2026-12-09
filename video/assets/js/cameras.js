@@ -40,9 +40,10 @@ export function computeCamera(st, A, dir) {
   const noorFace = y => face = [at(H, 0, -0.01, 0.13), y];
   const pipFace = (y, h = 0.6) => face = [PL(0, h, 0.13), y];
   const P = V(pip.x, 0, pip.z);
-  const sub = (SUBCUTS[shot.id] || []).filter(c => t >= c).length;
+  const sub = dir.profile === 'agent-loops' ? (SUBCUTS[shot.id] || []).filter(c => t >= c).length : 0;
 
-  switch (shot.id) {
+  // per-shot hand-fitted framings exist only for the sample film; every other topic uses the camera-name framings below
+  switch (dir.profile === 'agent-loops' ? shot.id : '') {
     case 'S01': {      // widen as she points at the monitor
       const w = ramp(t, dir.word('L01', 4) - 0.1, dir.word('L01', 4) + 0.35);
       pos = at(H, 0.5, 0.04, 2.45); tg = at(H, -0.07, -0.05, 0); fov = 30 + 5 * w;
@@ -127,6 +128,18 @@ export function computeCamera(st, A, dir) {
         break;
       }
       case 'NOTES': pos = PL(0.46, 1.14, -0.18); tg = PL(0.045, 0.41, 0.33); fov = 38; shiftY = 140; shake = 0.5; break;
+      case 'NOOR_CU': pos = at(H, 0.45, 0, 2.4); tg = at(H, 0.04, -0.05, 0); fov = 30; noorFace(575); break;
+      case 'NOOR_ECU': pos = at(H, 0.24, -0.01, 1.4); tg = at(H, 0, -0.02, 0); fov = 26; face = [at(H, 0, 0.02, 0.13), 425]; break;
+      case 'PIP_CU': pos = PL(0.2, 0.66, 2.45); tg = PL(0, 0.58, 0); fov = 34; pipFace(600); shake = 0.7; break;
+      case 'OTS_NOOR': {   // side-on two-shot, Noor and Pip both in frame (same framing the sample film uses for the hand-over)
+        pos = V(1.75, 1.42, -0.2).lerp(V(1.55, 1.38, -0.28), smooth(u)); tg = V(-1.5, 0.9, -1.32); fov = 49; face = [V(pip.x, 0.6, pip.z), 820]; shake = 0.4; break;
+      }
+      case 'WIDE': pos = V(0.9, 1.55, 4.3); tg = V(-0.3, 0.75, -1.0); fov = 50; break;
+      case 'LOW': {      // low 3/4 tracking pip
+        const az = 0.38 - 0.3 * u;
+        tg = V(pip.x, 0.42, pip.z); pos = tg.clone().add(V(Math.sin(az) * 2.35, 1.35, Math.cos(az) * 2.35)); fov = 44;
+        face = [V(pip.x, 0.52, pip.z), 770]; shake = 0.4; break;
+      }
       case 'TWO_SHOT': pos = V(1.85, 1.48, -0.3); tg = V(-1.5, 0.92, -1.38); fov = 41; shiftY = 20; break;
       default: pos = V(0.3, 1.85, 5.1); tg = V(0, 0.75, -1); fov = 60;
     }

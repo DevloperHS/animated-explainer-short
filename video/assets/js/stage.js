@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { buildSet } from './set.js';
 import { createNoor, createPip } from './characters.js';
 import { createDirector, smooth } from './director.js';
+import { createGenericDirector } from './director_generic.js';
 import { computeCamera, applyCamera } from './cameras.js';
 import { createFx } from './fx.js';
 
@@ -130,8 +131,10 @@ async function init() {
   const set = buildSet(scene), A = set.anchors;
   const noor = createNoor(), pip = createPip();
   scene.add(noor.root, pip.root);
-  const dir = createDirector(FILM);
-  const fx = createFx(scene, A, dir);
+  // the sample film has its own hand-fitted director and props; any other topic gets the generic one
+  const SAMPLE = FILM.edl.profile === 'agent-loops';
+  const dir = SAMPLE ? createDirector(FILM) : createGenericDirector(FILM);
+  const fx = SAMPLE ? createFx(scene, A, dir) : { update() {} };
   const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 60);
   const post = createPost(renderer);
 
@@ -161,7 +164,7 @@ async function init() {
 
     // S04: pip, dizzy, spins round to face us over its shoulder
     let spin = 0;
-    if (shot.id === 'S04') {
+    if (SAMPLE && shot.id === 'S04') {
       const k = smooth((t - dir.word('L03', 2) - 0.02) / 0.55);
       const toCam = Math.atan2(cam.pos.x - p.x, cam.pos.z - p.z);
       spin = (wrap(toCam - 0.35 - p.yaw) + Math.PI * 2) * k;
