@@ -1,0 +1,8 @@
+models/
+tools/
+out/
+node_modules/
+video/assets/audio/
+video/assets/data/
+video/data/
+__pycache__/

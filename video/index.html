@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <title>Why your AI agent runs in circles</title>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three.module.js" } }
+    </script>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/data/film-data.js"></script>
+    <script src="assets/js/overlays.js"></script>
+    <script src="assets/js/captions.js"></script>
+    <link rel="stylesheet" href="assets/css/ui.css" />
+    <style>
+      html, body { margin: 0; padding: 0; width: 720px; height: 1280px; overflow: hidden; background: #2b1a12; }
+      #root { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; display: block; z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.9" data-width="720" data-height="1280" data-fps="30">
+      <canvas id="stage" class="clip" width="720" height="1280" data-start="0" data-duration="57.9" data-track-index="0"></canvas>
+      <div id="grade" class="clip" data-start="0" data-duration="57.9" data-track-index="1"></div>
+      <div id="overlays" class="clip" data-start="0" data-duration="57.9" data-track-index="2"></div>
+      <div id="captions" class="clip" data-start="0" data-duration="57.9" data-track-index="3"></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="57.9" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.ui = Promise.all(
+        ["400 40px UIArchivo", "700 50px UIPoppins", "700 20px UIMono"].map((f) => document.fonts.load(f)),
+      ).then(() => {
+        const tl = gsap.timeline({ paused: true });
+        window.buildOverlays(tl, document.getElementById("overlays"), window.FILM);
+        window.buildCaptions(tl, document.getElementById("captions"), window.FILM);
+        window.__timelines["main"] = tl;
+      });
+    </script>
+    <script type="module" src="assets/js/stage.js"></script>
+  </body>
+</html>
